@@ -32,7 +32,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 12px}
 </style>
 </head>
 <body>
-<header><div class="brand">NATHAN BI-DIRECTIONAL AI</div><div class="sub">MULTI-ACCOUNT CONTROL PANEL · STAGE 2</div></header>
+<header><div class="brand">NATHAN BI-DIRECTIONAL AI</div><div class="sub">MULTI-ACCOUNT CONTROL PANEL · STAGE 2.1</div></header>
 <main>
   <div class="topline"><div><h1>Account Manager</h1><div class="muted">Manage each MT5 account independently.</div></div><button onclick="openAdd()">＋ Add account</button></div>
   <section class="grid">
@@ -44,20 +44,21 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 12px}
     <div class="topline"><h2>Your accounts</h2><span class="muted">Saved on this device</span></div>
     <div id="accounts"></div>
   </section>
-  <div class="notice"><b>Security notice:</b> This stage stores only account labels and setup details in this browser. Do not enter broker passwords, investor passwords, API keys or verification codes. No trades are sent from this page.</div>
+  <div class="notice"><b>Security notice:</b> This stage stores the account nickname, MT5 login number and server label in this browser. It does not ask for or store your MT5 password. Do not paste passwords, investor passwords, API keys or verification codes into this page or into ChatGPT. Secure password handling will only be added after a protected backend is built. No trades are sent from this page.</div>
   <section class="card">
     <h2>Connection readiness</h2>
     <div class="muted">Account records are ready for the next development stage. MT5 connection, authentication and trade execution are not active yet.</div>
     <div class="tag">MT5 CONNECTION: NOT CONNECTED</div>
   </section>
 </main>
-<footer>NATHAN BI-DIRECTIONAL AI · Stage 2 prototype · Use demo accounts while testing.</footer>
+<footer>NATHAN BI-DIRECTIONAL AI · Stage 2.1 prototype · Use demo accounts while testing.</footer>
 
 <div class="modal" id="modal">
  <div class="dialog">
   <div class="dialog-head"><h2 id="formTitle">Add account</h2><button class="secondary" type="button" onclick="closeModal()">Close</button></div>
   <form id="accountForm">
    <label>Account nickname<input id="nickname" maxlength="32" placeholder="e.g. My Headway Demo" required></label>
+   <label>MT5 account login number<input id="loginNumber" inputmode="numeric" maxlength="24" placeholder="Your MT5 account number" required></label>
    <label>Broker<select id="broker" required><option value="Headway">Headway</option><option value="FXPesa">FXPesa</option><option value="JustMarkets">JustMarkets</option><option value="Other MT5 broker">Other MT5 broker</option></select></label>
    <label>Account type<select id="kind" required><option>Cent</option><option>Standard</option><option>Raw / ECN</option><option>Other</option></select></label>
    <label>Trading mode<select id="mode" required><option>Demo</option><option>Live</option></select></label>
@@ -80,7 +81,7 @@ function render(){
  const root=document.getElementById('accounts');
  if(!accounts.length){root.innerHTML='<div class="empty">No accounts added yet.<br><br>Choose “Add account” to create your first account profile.</div>';return;}
  root.innerHTML='<div class="grid">'+accounts.map(a=>`<div class="card account">
-  <div class="account-head"><div><div class="account-name">${esc(a.nickname)}</div><div class="account-meta">${esc(a.broker)} · ${esc(a.kind)}<br>Server: ${esc(a.server||'Not specified')}</div></div><span class="status">${esc(a.mode)}</span></div>
+  <div class="account-head"><div><div class="account-name">${esc(a.nickname)}</div><div class="account-meta">${esc(a.broker)} · ${esc(a.kind)}<br>MT5 login: ${esc(a.loginNumber||'Not added')}<br>Server: ${esc(a.server||'Not specified')}</div></div><span class="status">${esc(a.mode)}</span></div>
   <div class="muted">Connection: Not connected</div>
   <div class="actions"><button class="secondary" onclick="editAccount('${a.id}')">Edit</button><button class="danger" onclick="removeAccount('${a.id}')">Remove</button></div>
  </div>`).join('')+'</div>';
