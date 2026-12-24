@@ -5,586 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06130f">
 <title>NATHAN BI-DIRECTIONAL AI</title>
-
 <style>
-:root {
-  --bg: #06130f;
-  --panel: #0d2119;
-  --panel2: #10291f;
-  --green: #00d68f;
-  --green2: #00a86b;
-  --text: #f1fff8;
-  --muted: #91aa9e;
-  --red: #ff5c6c;
-  --border: #1b3d2e;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  padding: 22px 17px;
-  background: #081a13;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.logo {
-  width: 43px;
-  height: 43px;
-  background: linear-gradient(135deg, #00e69a, #007a50);
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  color: #001b10;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.brand h1 {
-  font-size: 17px;
-  letter-spacing: .5px;
-}
-
-.brand p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 4px;
-}
-
-.status {
-  margin-top: 17px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--green);
-  font-size: 12px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-}
-
-main {
-  padding: 17px;
-  max-width: 800px;
-  margin: auto;
-}
-
-.section-title {
-  font-size: 16px;
-  margin: 22px 0 12px;
-}
-
-.overview {
-  background: linear-gradient(135deg, #103c2a, #0b2118);
-  border: 1px solid #1c6044;
-  border-radius: 17px;
-  padding: 19px;
-}
-
-.overview small {
-  color: #a9c9b9;
-}
-
-.balance {
-  font-size: 30px;
-  font-weight: bold;
-  margin: 10px 0;
-}
-
-.overview-note {
-  font-size: 11px;
-  color: #a9c9b9;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 13px;
-}
-
-.stat {
-  background: var(--panel);
-  padding: 15px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-}
-
-.stat small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat h3 {
-  margin-top: 8px;
-  font-size: 19px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 15px;
-  margin-bottom: 11px;
-}
-
-.account-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.account-name {
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.account-type {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.not-connected {
-  background: #26372e;
-  color: #b7c8bd;
-  padding: 6px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-}
-
-.account-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-button {
-  border: none;
-  border-radius: 9px;
-  padding: 12px 15px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.primary {
-  background: var(--green);
-  color: #002015;
-}
-
-.secondary {
-  background: #19392b;
-  color: var(--text);
-  border: 1px solid #28523d;
-}
-
-.danger {
-  background: #4a1d27;
-  color: #ffb2bb;
-}
-
-.account-actions button {
-  flex: 1;
-}
-
-.control-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 16px;
-}
-
-.control-buttons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 13px;
-}
-
-.control-buttons button {
-  padding: 14px 5px;
-}
-
-.setting {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-
-.setting:last-child {
-  border-bottom: none;
-}
-
-.setting span:last-child {
-  color: var(--green);
-  font-weight: bold;
-  text-align: right;
-}
-
-.signal-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.signal {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 16px;
-}
-
-.signal h3 {
-  font-size: 17px;
-  margin-bottom: 8px;
-}
-
-.buy {
-  color: var(--green);
-}
-
-.sell {
-  color: var(--red);
-}
-
-.signal p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.activity {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.notice {
-  background: #332b13;
-  border: 1px solid #665321;
-  color: #f5d98b;
-  border-radius: 12px;
-  padding: 13px;
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 20px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 10px;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-@media (min-width: 650px) {
-  .account-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .account-list .card {
-    margin-bottom: 0;
-  }
-}
+:root{--bg:#06130f;--panel:#0d2119;--panel2:#10291f;--line:#1d4634;--green:#20d68a;--muted:#9ab5a8;--white:#effff6;--red:#ff6b75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{padding:22px 18px;background:#081a13;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{font-weight:800;letter-spacing:.7px;color:var(--green);font-size:18px}.sub{color:var(--muted);font-size:12px;margin-top:6px}
+main{max-width:1050px;margin:auto;padding:18px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:5px 0 4px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+button,select,input{font:inherit}button{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:#032014;font-weight:700;cursor:pointer}
+button.secondary{background:#173629;color:var(--white);border:1px solid var(--line)}button.danger{background:#4a2026;color:#ffdce0;border:1px solid #79333b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat{font-size:24px;font-weight:800;margin-top:7px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 9px;font-size:11px;color:var(--green);margin-top:8px}
+.account{display:flex;flex-direction:column;gap:12px}.account-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.account-name{font-weight:700;font-size:16px}.account-meta{color:var(--muted);font-size:12px;line-height:1.6;margin-top:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:9px 11px;font-size:12px}
+.status{font-size:11px;color:#ffd98a;border:1px solid #66502a;border-radius:30px;padding:5px 8px;white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+form{display:grid;gap:12px}label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#071811;color:var(--white);outline:none}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}
+.dialog{width:min(100%,480px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.notice{border:1px solid #66502a;background:#241d10;color:#ffe5ae;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin:15px 0}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 12px}
+@media(min-width:700px){main{padding:26px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="brand">
-    <div class="logo">N</div>
-    <div>
-      <h1>NATHAN BI-DIRECTIONAL AI</h1>
-      <p>MULTI-BROKER TRADING DASHBOARD</p>
-    </div>
-  </div>
-
-  <div class="status">
-    <span class="dot"></span>
-    DASHBOARD ONLINE · BROKERS NOT CONNECTED
-  </div>
-</header>
-
+<header><div class="brand">NATHAN BI-DIRECTIONAL AI</div><div class="sub">MULTI-ACCOUNT CONTROL PANEL · STAGE 2</div></header>
 <main>
-
-  <h2 class="section-title">Account Overview</h2>
-
-  <section class="overview">
-    <small>Combined Account Balance</small>
-    <div class="balance">---</div>
-    <div class="overview-note">Waiting for account connections</div>
-
-    <div class="stats">
-      <div class="stat">
-        <small>Connected Accounts</small>
-        <h3>0 / 4</h3>
-      </div>
-      <div class="stat">
-        <small>Open Trades</small>
-        <h3>0</h3>
-      </div>
-      <div class="stat">
-        <small>Today's Profit</small>
-        <h3>---</h3>
-      </div>
-      <div class="stat">
-        <small>Today's Loss</small>
-        <h3>---</h3>
-      </div>
-    </div>
+  <div class="topline"><div><h1>Account Manager</h1><div class="muted">Manage each MT5 account independently.</div></div><button onclick="openAdd()">＋ Add account</button></div>
+  <section class="grid">
+    <div class="card"><div class="muted">Accounts registered</div><div class="stat" id="total">0</div></div>
+    <div class="card"><div class="muted">Demo accounts</div><div class="stat" id="demoCount">0</div></div>
+    <div class="card"><div class="muted">Live accounts</div><div class="stat" id="liveCount">0</div></div>
   </section>
-
-  <h2 class="section-title">My Trading Accounts</h2>
-
-  <section class="account-list">
-
-    <div class="card">
-      <div class="account-top">
-        <div>
-          <div class="account-name">Headway Cent</div>
-          <div class="account-type">MT5 · Cent Account</div>
-        </div>
-        <span class="not-connected">Not connected</span>
-      </div>
-      <div class="account-actions">
-        <button class="primary" onclick="setupAccount('Headway Cent')">Set Up</button>
-        <button class="secondary" onclick="accountInfo('Headway Cent')">Details</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="account-top">
-        <div>
-          <div class="account-name">Headway Standard</div>
-          <div class="account-type">MT5 · Standard Account</div>
-        </div>
-        <span class="not-connected">Not connected</span>
-      </div>
-      <div class="account-actions">
-        <button class="primary" onclick="setupAccount('Headway Standard')">Set Up</button>
-        <button class="secondary" onclick="accountInfo('Headway Standard')">Details</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="account-top">
-        <div>
-          <div class="account-name">FXPesa MT5</div>
-          <div class="account-type">MT5 · Account type depends on broker</div>
-        </div>
-        <span class="not-connected">Not connected</span>
-      </div>
-      <div class="account-actions">
-        <button class="primary" onclick="setupAccount('FXPesa MT5')">Set Up</button>
-        <button class="secondary" onclick="accountInfo('FXPesa MT5')">Details</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="account-top">
-        <div>
-          <div class="account-name">JustMarkets MT5</div>
-          <div class="account-type">MT5 · Account type depends on broker</div>
-        </div>
-        <span class="not-connected">Not connected</span>
-      </div>
-      <div class="account-actions">
-        <button class="primary" onclick="setupAccount('JustMarkets MT5')">Set Up</button>
-        <button class="secondary" onclick="accountInfo('JustMarkets MT5')">Details</button>
-      </div>
-    </div>
-
-  </section>
-
-  <h2 class="section-title">Trading Controls</h2>
-
-  <section class="control-panel">
-    <div class="account-top">
-      <strong>System Status</strong>
-      <span class="not-connected" id="systemStatus">DEMO PREVIEW</span>
-    </div>
-
-    <div class="control-buttons">
-      <button class="primary" onclick="systemAction('Start')">START</button>
-      <button class="secondary" onclick="systemAction('Pause')">PAUSE</button>
-      <button class="danger" onclick="systemAction('Stop')">STOP</button>
-    </div>
-
-    <p class="activity" id="controlMessage" style="margin-top:13px">
-      Dashboard preview only. No trading connection is active.
-    </p>
-  </section>
-
-  <h2 class="section-title">Trading Strategy Settings</h2>
-
   <section class="card">
-    <div class="setting">
-      <span>Market Direction</span>
-      <span>H1</span>
-    </div>
-    <div class="setting">
-      <span>Entry Timeframe</span>
-      <span>M15</span>
-    </div>
-    <div class="setting">
-      <span>Trading Direction</span>
-      <span>BUY + SELL</span>
-    </div>
-    <div class="setting">
-      <span>Risk Per Trade</span>
-      <span>0.5%</span>
-    </div>
-    <div class="setting">
-      <span>Daily Loss Limit</span>
-      <span>2%</span>
-    </div>
-    <div class="setting">
-      <span>Maximum Open Trades</span>
-      <span>1 per account</span>
-    </div>
-    <div class="setting">
-      <span>Martingale</span>
-      <span>DISABLED</span>
-    </div>
-    <div class="setting">
-      <span>Grid Trading</span>
-      <span>DISABLED</span>
-    </div>
+    <div class="topline"><h2>Your accounts</h2><span class="muted">Saved on this device</span></div>
+    <div id="accounts"></div>
   </section>
-
-  <h2 class="section-title">Supported Markets</h2>
-
+  <div class="notice"><b>Security notice:</b> This stage stores only account labels and setup details in this browser. Do not enter broker passwords, investor passwords, API keys or verification codes. No trades are sent from this page.</div>
   <section class="card">
-    <div class="setting">
-      <span>Forex</span>
-      <span>Planned</span>
-    </div>
-    <div class="setting">
-      <span>Gold (XAUUSD)</span>
-      <span>Planned</span>
-    </div>
-    <div class="setting">
-      <span>Bitcoin (BTCUSD)</span>
-      <span>Planned</span>
-    </div>
+    <h2>Connection readiness</h2>
+    <div class="muted">Account records are ready for the next development stage. MT5 connection, authentication and trade execution are not active yet.</div>
+    <div class="tag">MT5 CONNECTION: NOT CONNECTED</div>
   </section>
-
-  <h2 class="section-title">Trading Signals</h2>
-
-  <section class="signal-grid">
-    <div class="signal">
-      <h3 class="buy">BUY</h3>
-      <p>Waiting for confirmation</p>
-    </div>
-    <div class="signal">
-      <h3 class="sell">SELL</h3>
-      <p>Waiting for confirmation</p>
-    </div>
-  </section>
-
-  <h2 class="section-title">Activity Journal</h2>
-
-  <section class="card">
-    <div class="activity" id="journal">
-      System initialized.<br>
-      Dashboard preview loaded.<br>
-      No broker accounts connected.<br>
-      No trades have been placed.
-    </div>
-  </section>
-
-  <div class="notice">
-    <strong>Important Safety Notice</strong><br>
-    This is Stage 1 of NATHAN BI-DIRECTIONAL AI. It is a visual dashboard only. It does not connect to MT5, access broker accounts, generate verified trading signals, or execute orders. Real trading requires a secure backend, independently authenticated MT5 terminals, a tested EA, and demo validation. Never enter broker passwords on this webpage.
-  </div>
-
 </main>
+<footer>NATHAN BI-DIRECTIONAL AI · Stage 2 prototype · Use demo accounts while testing.</footer>
 
-<footer>
-  NATHAN BI-DIRECTIONAL AI · STAGE 1<br>
-  Emerald Edition · Multi-Account Dashboard
-</footer>
-
+<div class="modal" id="modal">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="formTitle">Add account</h2><button class="secondary" type="button" onclick="closeModal()">Close</button></div>
+  <form id="accountForm">
+   <label>Account nickname<input id="nickname" maxlength="32" placeholder="e.g. My Headway Demo" required></label>
+   <label>Broker<select id="broker" required><option value="Headway">Headway</option><option value="FXPesa">FXPesa</option><option value="JustMarkets">JustMarkets</option><option value="Other MT5 broker">Other MT5 broker</option></select></label>
+   <label>Account type<select id="kind" required><option>Cent</option><option>Standard</option><option>Raw / ECN</option><option>Other</option></select></label>
+   <label>Trading mode<select id="mode" required><option>Demo</option><option>Live</option></select></label>
+   <label>MT5 server label (optional)<input id="server" maxlength="60" placeholder="Use the server name shown by your broker"></label>
+   <div class="actions"><button type="submit" id="saveBtn">Save account</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div>
+  </form>
+ </div>
+</div>
 <script>
-function addJournal(message) {
-  const journal = document.getElementById("journal");
-  const time = new Date().toLocaleTimeString();
-
-  journal.innerHTML += "<br>" + time + " — " + message;
+const STORE_KEY='nathan_bi_directional_accounts_v2';
+let accounts=[];
+let editingId=null;
+function load(){try{accounts=JSON.parse(localStorage.getItem(STORE_KEY)||'[]');if(!Array.isArray(accounts))accounts=[];}catch(e){accounts=[];}render();}
+function persist(){localStorage.setItem(STORE_KEY,JSON.stringify(accounts));render();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ document.getElementById('total').textContent=accounts.length;
+ document.getElementById('demoCount').textContent=accounts.filter(a=>a.mode==='Demo').length;
+ document.getElementById('liveCount').textContent=accounts.filter(a=>a.mode==='Live').length;
+ const root=document.getElementById('accounts');
+ if(!accounts.length){root.innerHTML='<div class="empty">No accounts added yet.<br><br>Choose “Add account” to create your first account profile.</div>';return;}
+ root.innerHTML='<div class="grid">'+accounts.map(a=>`<div class="card account">
+  <div class="account-head"><div><div class="account-name">${esc(a.nickname)}</div><div class="account-meta">${esc(a.broker)} · ${esc(a.kind)}<br>Server: ${esc(a.server||'Not specified')}</div></div><span class="status">${esc(a.mode)}</span></div>
+  <div class="muted">Connection: Not connected</div>
+  <div class="actions"><button class="secondary" onclick="editAccount('${a.id}')">Edit</button><button class="danger" onclick="removeAccount('${a.id}')">Remove</button></div>
+ </div>`).join('')+'</div>';
 }
-
-function setupAccount(name) {
-  alert(
-    name +
-    ": Account setup will be added in Stage 2. No broker connection is active yet."
-  );
-
-  addJournal(name + " setup requested. No connection made.");
-}
-
-function accountInfo(name) {
-  alert(
-    name +
-    "\nStatus: Not connected\n\nAccount authentication and live data will be implemented in a later stage."
-  );
-}
-
-function systemAction(action) {
-  const status = document.getElementById("systemStatus");
-  const message = document.getElementById("controlMessage");
-
-  if (action === "Start") {
-    status.textContent = "PREVIEW START";
-    message.textContent =
-      "Preview started. This does not start a trading EA or place orders.";
-  }
-
-  if (action === "Pause") {
-    status.textContent = "PREVIEW PAUSED";
-    message.textContent =
-      "Dashboard preview paused. No broker connection exists.";
-  }
-
-  if (action === "Stop") {
-    status.textContent = "PREVIEW STOPPED";
-    message.textContent =
-      "Dashboard preview stopped. No live trading action was performed.";
-  }
-
-  addJournal("Preview control selected: " + action);
-}
+function openAdd(){editingId=null;document.getElementById('accountForm').reset();document.getElementById('formTitle').textContent='Add account';document.getElementById('saveBtn').textContent='Save account';document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function editAccount(id){const a=accounts.find(x=>x.id===id);if(!a)return;editingId=id;document.getElementById('nickname').value=a.nickname;document.getElementById('broker').value=a.broker;document.getElementById('kind').value=a.kind;document.getElementById('mode').value=a.mode;document.getElementById('server').value=a.server||'';document.getElementById('formTitle').textContent='Edit account';document.getElementById('saveBtn').textContent='Update account';document.getElementById('modal').classList.add('show');}
+function removeAccount(id){if(!confirm('Remove this account profile from this device?'))return;accounts=accounts.filter(a=>a.id!==id);persist();}
+document.getElementById('accountForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const item={id:editingId||('acc_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),nickname:document.getElementById('nickname').value.trim(),broker:document.getElementById('broker').value,kind:document.getElementById('kind').value,mode:document.getElementById('mode').value,server:document.getElementById('server').value.trim()};
+ if(!item.nickname){alert('Enter an account nickname.');return;}
+ if(editingId){accounts=accounts.map(a=>a.id===editingId?item:a);}else{accounts.push(item);}
+ persist();closeModal();
+});
+load();
 </script>
-
 </body>
 </html>
