@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06130f">
+<title>NATHAN BI-DIRECTIONAL AI</title>
+
+<style>
+:root {
+  --bg: #06130f;
+  --panel: #0d2119;
+  --panel2: #10291f;
+  --green: #00d68f;
+  --green2: #00a86b;
+  --text: #f1fff8;
+  --muted: #91aa9e;
+  --red: #ff5c6c;
+  --border: #1b3d2e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 17px;
+  background: #081a13;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  background: linear-gradient(135deg, #00e69a, #007a50);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #001b10;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.brand h1 {
+  font-size: 17px;
+  letter-spacing: .5px;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.status {
+  margin-top: 17px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+main {
+  padding: 17px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 16px;
+  margin: 22px 0 12px;
+}
+
+.overview {
+  background: linear-gradient(135deg, #103c2a, #0b2118);
+  border: 1px solid #1c6044;
+  border-radius: 17px;
+  padding: 19px;
+}
+
+.overview small {
+  color: #a9c9b9;
+}
+
+.balance {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.overview-note {
+  font-size: 11px;
+  color: #a9c9b9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.stat {
+  background: var(--panel);
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat h3 {
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 11px;
+}
+
+.account-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.account-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.account-type {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.not-connected {
+  background: #26372e;
+  color: #b7c8bd;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.account-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.primary {
+  background: var(--green);
+  color: #002015;
+}
+
+.secondary {
+  background: #19392b;
+  color: var(--text);
+  border: 1px solid #28523d;
+}
+
+.danger {
+  background: #4a1d27;
+  color: #ffb2bb;
+}
+
+.account-actions button {
+  flex: 1;
+}
+
+.control-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px;
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.control-buttons button {
+  padding: 14px 5px;
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.setting:last-child {
+  border-bottom: none;
+}
+
+.setting span:last-child {
+  color: var(--green);
+  font-weight: bold;
+  text-align: right;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.signal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.signal h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.buy {
+  color: var(--green);
+}
+
+.sell {
+  color: var(--red);
+}
+
+.signal p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.activity {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.notice {
+  background: #332b13;
+  border: 1px solid #665321;
+  color: #f5d98b;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (min-width: 650px) {
+  .account-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .account-list .card {
+    margin-bottom: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      <h1>NATHAN BI-DIRECTIONAL AI</h1>
+      <p>MULTI-BROKER TRADING DASHBOARD</p>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="dot"></span>
+    DASHBOARD ONLINE · BROKERS NOT CONNECTED
+  </div>
+</header>
+
+<main>
+
+  <h2 class="section-title">Account Overview</h2>
+
+  <section class="overview">
+    <small>Combined Account Balance</small>
+    <div class="balance">---</div>
+    <div class="overview-note">Waiting for account connections</div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Connected Accounts</small>
+        <h3>0 / 4</h3>
+      </div>
+      <div class="stat">
+        <small>Open Trades</small>
+        <h3>0</h3>
+      </div>
+      <div class="stat">
+        <small>Today's Profit</small>
+        <h3>---</h3>
+      </div>
+      <div class="stat">
+        <small>Today's Loss</small>
+        <h3>---</h3>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">My Trading Accounts</h2>
+
+  <section class="account-list">
+
+    <div class="card">
+      <div class="account-top">
+        <div>
+          <div class="account-name">Headway Cent</div>
+          <div class="account-type">MT5 · Cent Account</div>
+        </div>
+        <span class="not-connected">Not connected</span>
+      </div>
+      <div class="account-actions">
+        <button class="primary" onclick="setupAccount('Headway Cent')">Set Up</button>
+        <button class="secondary" onclick="accountInfo('Headway Cent')">Details</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="account-top">
+        <div>
+          <div class="account-name">Headway Standard</div>
+          <div class="account-type">MT5 · Standard Account</div>
+        </div>
+        <span class="not-connected">Not connected</span>
+      </div>
+      <div class="account-actions">
+        <button class="primary" onclick="setupAccount('Headway Standard')">Set Up</button>
+        <button class="secondary" onclick="accountInfo('Headway Standard')">Details</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="account-top">
+        <div>
+          <div class="account-name">FXPesa MT5</div>
+          <div class="account-type">MT5 · Account type depends on broker</div>
+        </div>
+        <span class="not-connected">Not connected</span>
+      </div>
+      <div class="account-actions">
+        <button class="primary" onclick="setupAccount('FXPesa MT5')">Set Up</button>
+        <button class="secondary" onclick="accountInfo('FXPesa MT5')">Details</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="account-top">
+        <div>
+          <div class="account-name">JustMarkets MT5</div>
+          <div class="account-type">MT5 · Account type depends on broker</div>
+        </div>
+        <span class="not-connected">Not connected</span>
+      </div>
+      <div class="account-actions">
+        <button class="primary" onclick="setupAccount('JustMarkets MT5')">Set Up</button>
+        <button class="secondary" onclick="accountInfo('JustMarkets MT5')">Details</button>
+      </div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Trading Controls</h2>
+
+  <section class="control-panel">
+    <div class="account-top">
+      <strong>System Status</strong>
+      <span class="not-connected" id="systemStatus">DEMO PREVIEW</span>
+    </div>
+
+    <div class="control-buttons">
+      <button class="primary" onclick="systemAction('Start')">START</button>
+      <button class="secondary" onclick="systemAction('Pause')">PAUSE</button>
+      <button class="danger" onclick="systemAction('Stop')">STOP</button>
+    </div>
+
+    <p class="activity" id="controlMessage" style="margin-top:13px">
+      Dashboard preview only. No trading connection is active.
+    </p>
+  </section>
+
+  <h2 class="section-title">Trading Strategy Settings</h2>
+
+  <section class="card">
+    <div class="setting">
+      <span>Market Direction</span>
+      <span>H1</span>
+    </div>
+    <div class="setting">
+      <span>Entry Timeframe</span>
+      <span>M15</span>
+    </div>
+    <div class="setting">
+      <span>Trading Direction</span>
+      <span>BUY + SELL</span>
+    </div>
+    <div class="setting">
+      <span>Risk Per Trade</span>
+      <span>0.5%</span>
+    </div>
+    <div class="setting">
+      <span>Daily Loss Limit</span>
+      <span>2%</span>
+    </div>
+    <div class="setting">
+      <span>Maximum Open Trades</span>
+      <span>1 per account</span>
+    </div>
+    <div class="setting">
+      <span>Martingale</span>
+      <span>DISABLED</span>
+    </div>
+    <div class="setting">
+      <span>Grid Trading</span>
+      <span>DISABLED</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">Supported Markets</h2>
+
+  <section class="card">
+    <div class="setting">
+      <span>Forex</span>
+      <span>Planned</span>
+    </div>
+    <div class="setting">
+      <span>Gold (XAUUSD)</span>
+      <span>Planned</span>
+    </div>
+    <div class="setting">
+      <span>Bitcoin (BTCUSD)</span>
+      <span>Planned</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">Trading Signals</h2>
+
+  <section class="signal-grid">
+    <div class="signal">
+      <h3 class="buy">BUY</h3>
+      <p>Waiting for confirmation</p>
+    </div>
+    <div class="signal">
+      <h3 class="sell">SELL</h3>
+      <p>Waiting for confirmation</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">Activity Journal</h2>
+
+  <section class="card">
+    <div class="activity" id="journal">
+      System initialized.<br>
+      Dashboard preview loaded.<br>
+      No broker accounts connected.<br>
+      No trades have been placed.
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Important Safety Notice</strong><br>
+    This is Stage 1 of NATHAN BI-DIRECTIONAL AI. It is a visual dashboard only. It does not connect to MT5, access broker accounts, generate verified trading signals, or execute orders. Real trading requires a secure backend, independently authenticated MT5 terminals, a tested EA, and demo validation. Never enter broker passwords on this webpage.
+  </div>
+
+</main>
+
+<footer>
+  NATHAN BI-DIRECTIONAL AI · STAGE 1<br>
+  Emerald Edition · Multi-Account Dashboard
+</footer>
+
+<script>
+function addJournal(message) {
+  const journal = document.getElementById("journal");
+  const time = new Date().toLocaleTimeString();
+
+  journal.innerHTML += "<br>" + time + " — " + message;
+}
+
+function setupAccount(name) {
+  alert(
+    name +
+    ": Account setup will be added in Stage 2. No broker connection is active yet."
+  );
+
+  addJournal(name + " setup requested. No connection made.");
+}
+
+function accountInfo(name) {
+  alert(
+    name +
+    "\nStatus: Not connected\n\nAccount authentication and live data will be implemented in a later stage."
+  );
+}
+
+function systemAction(action) {
+  const status = document.getElementById("systemStatus");
+  const message = document.getElementById("controlMessage");
+
+  if (action === "Start") {
+    status.textContent = "PREVIEW START";
+    message.textContent =
+      "Preview started. This does not start a trading EA or place orders.";
+  }
+
+  if (action === "Pause") {
+    status.textContent = "PREVIEW PAUSED";
+    message.textContent =
+      "Dashboard preview paused. No broker connection exists.";
+  }
+
+  if (action === "Stop") {
+    status.textContent = "PREVIEW STOPPED";
+    message.textContent =
+      "Dashboard preview stopped. No live trading action was performed.";
+  }
+
+  addJournal("Preview control selected: " + action);
+}
+</script>
+
+</body>
+</html>
