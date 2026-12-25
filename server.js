@@ -1,10 +1,8 @@
-
 const http = require("http");
 
 const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
-  res.setHeader("Content-Type", "application/json");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -14,8 +12,9 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
-  if (req.url === "/health" && req.method === "GET") {
-    res.writeHead(200);
+  res.setHeader("Content-Type", "application/json");
+
+  if (req.url === "/health") {
     return res.end(JSON.stringify({
       project: "NATHAN BI-DIRECTIONAL AI",
       engine: "TRIAD 1",
@@ -24,8 +23,7 @@ const server = http.createServer((req, res) => {
     }));
   }
 
-  if (req.url === "/api/status" && req.method === "GET") {
-    res.writeHead(200);
+  if (req.url === "/api/status") {
     return res.end(JSON.stringify({
       connected: false,
       accounts: [],
@@ -38,5 +36,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log("NATHAN BI-DIRECTIONAL AI backend started");
+  console.log("NATHAN BI-DIRECTIONAL AI backend started on port " + PORT);
 });
