@@ -18,7 +18,7 @@ button.secondary{background:#173629;color:var(--white);border:1px solid var(--li
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
 .stat{font-size:24px;font-weight:800;margin-top:7px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 9px;font-size:11px;color:var(--green);margin-top:8px}
 .account{display:flex;flex-direction:column;gap:12px}.account-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.account-name{font-weight:700;font-size:16px}.account-meta{color:var(--muted);font-size:12px;line-height:1.6;margin-top:5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:9px 11px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:9px 11px;font-size:12px}.control-row{display:flex;gap:7px;flex-wrap:wrap}.control-row button{flex:1;min-width:76px;padding:10px 7px;font-size:12px}.run-state{font-size:12px;color:#ffd98a;background:#241d10;border:1px solid #66502a;border-radius:9px;padding:9px}
 .status{font-size:11px;color:#ffd98a;border:1px solid #66502a;border-radius:30px;padding:5px 8px;white-space:nowrap}
 .empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 form{display:grid;gap:12px}label{display:grid;gap:6px;color:var(--muted);font-size:12px}
@@ -32,7 +32,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 12px}
 </style>
 </head>
 <body>
-<header><div class="brand">NATHAN BI-DIRECTIONAL AI</div><div class="sub">MULTI-ACCOUNT CONTROL PANEL · STAGE 2.1</div></header>
+<header><div class="brand">NATHAN BI-DIRECTIONAL AI</div><div class="sub">MULTI-ACCOUNT CONTROL PANEL · STAGE 3.2</div></header>
 <main>
   <div class="topline"><div><h1>Account Manager</h1><div class="muted">Manage each MT5 account independently.</div></div><button onclick="openAdd()">＋ Add account</button></div>
   <section class="grid">
@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 12px}
     <div class="tag">MT5 CONNECTION: NOT CONNECTED</div>
   </section>
 </main>
-<footer>NATHAN BI-DIRECTIONAL AI · Stage 2.1 prototype · Use demo accounts while testing.</footer>
+<footer>NATHAN BI-DIRECTIONAL AI · Stage 3.2 interface preview · MT5 execution not connected.</footer>
 
 <div class="modal" id="modal">
  <div class="dialog">
@@ -83,13 +83,19 @@ function render(){
  root.innerHTML='<div class="grid">'+accounts.map(a=>`<div class="card account">
   <div class="account-head"><div><div class="account-name">${esc(a.nickname)}</div><div class="account-meta">${esc(a.broker)} · ${esc(a.kind)}<br>MT5 login: ${esc(a.loginNumber||'Not added')}<br>Server: ${esc(a.server||'Not specified')}</div></div><span class="status">${esc(a.mode)}</span></div>
   <div class="muted">Connection: Not connected</div>
+  <div class="run-state">Control preview: ${esc(a.controlState||'Stopped')} · No MT5 commands sent</div>
+  <div class="control-row">
+    <button onclick="setControl('${a.id}','Start requested')">Start</button>
+    <button class="secondary" onclick="setControl('${a.id}','Pause requested')">Pause</button>
+    <button class="danger" onclick="setControl('${a.id}','Stop requested')">Stop</button>
+  </div>
   <div class="actions"><button class="secondary" onclick="editAccount('${a.id}')">Edit</button><button class="danger" onclick="removeAccount('${a.id}')">Remove</button></div>
  </div>`).join('')+'</div>';
 }
 function openAdd(){editingId=null;document.getElementById('accountForm').reset();document.getElementById('formTitle').textContent='Add account';document.getElementById('saveBtn').textContent='Save account';document.getElementById('modal').classList.add('show');}
 function closeModal(){document.getElementById('modal').classList.remove('show');}
 function editAccount(id){const a=accounts.find(x=>x.id===id);if(!a)return;editingId=id;document.getElementById('nickname').value=a.nickname;document.getElementById('broker').value=a.broker;document.getElementById('kind').value=a.kind;document.getElementById('mode').value=a.mode;document.getElementById('server').value=a.server||'';document.getElementById('formTitle').textContent='Edit account';document.getElementById('saveBtn').textContent='Update account';document.getElementById('modal').classList.add('show');}
-function removeAccount(id){if(!confirm('Remove this account profile from this device?'))return;accounts=accounts.filter(a=>a.id!==id);persist();}
+function setControl(id,state){accounts=accounts.map(a=>a.id===id?{...a,controlState:state}:a);persist();alert(state+' saved as a dashboard preview only. MT5 is not connected and no trade action was sent.');}\nfunction removeAccount(id){if(!confirm('Remove this account profile from this device?'))return;accounts=accounts.filter(a=>a.id!==id);persist();}
 document.getElementById('accountForm').addEventListener('submit',e=>{
  e.preventDefault();
  const item={id:editingId||('acc_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),nickname:document.getElementById('nickname').value.trim(),broker:document.getElementById('broker').value,kind:document.getElementById('kind').value,mode:document.getElementById('mode').value,server:document.getElementById('server').value.trim()};
