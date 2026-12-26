@@ -1,6 +1,10 @@
-const http = require("http");
 
-const PORT = process.env.PORT || 3000;
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const PORT = process.env.PORT || 10000;
+const INDEX = path.join(__dirname, "index.html");
 
 const server = http.createServer((req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -12,18 +16,17 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
-  res.setHeader("Content-Type", "application/json");
-
   if (req.url === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({
       project: "NATHAN BI-DIRECTIONAL AI",
-      engine: "TRIAD 1",
       backend: "online",
       mt5_connected: false
     }));
   }
 
   if (req.url === "/api/status") {
+    res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({
       connected: false,
       accounts: [],
@@ -31,10 +34,28 @@ const server = http.createServer((req, res) => {
     }));
   }
 
-  res.writeHead(404);
-  res.end(JSON.stringify({ error: "Not found" }));
+  if (req.url === "/" || req.url === "/index.html") {
+    fs.readFile(INDEX, (error, data) => {
+      if (error) {
+        console.error("Homepage error:", error);
+        res.writeHead(500);
+        return res.end("Homepage could not be loaded");
+      }
+
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8"
+      });
+      res.end(data);
+    });
+    return;
+  }
+
+  res.writeHead(404, {
+    "Content-Type": "text/plain"
+  });
+  res.end("Not found");
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log("NATHAN BI-DIRECTIONAL AI backend started on port " + PORT);
+  console.log("NATHAN BI-DIRECTIONAL AI started on port " + PORT);
 });
