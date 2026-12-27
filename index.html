@@ -1,333 +1,175 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06130f">
-<title>NATHAN BI-DIRECTIONAL AI</title>
-
-<style>
-:root {
-  --bg:#06130f;
-  --panel:#0d2119;
-  --panel2:#10291f;
-  --green:#00d084;
-  --text:#eafff4;
-  --muted:#91ad9f;
-  --red:#ff5d68;
-  --border:#1d3b2d;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  padding:20px 16px;
-  background:var(--panel);
-  border-bottom:1px solid var(--border);
-}
-.brand {
-  font-size:19px;
-  font-weight:bold;
-  color:var(--green);
-}
-.subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
-main {
-  max-width:850px;
-  margin:auto;
-  padding:16px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:17px;
-  margin-bottom:15px;
-}
-.section-title {
-  font-size:15px;
-  font-weight:bold;
-  margin-bottom:14px;
-}
-.status-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:12px 0;
-}
-.status {
-  font-size:13px;
-  font-weight:bold;
-}
-.dot {
-  display:inline-block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#777;
-  margin-right:7px;
-}
-.online {background:var(--green)}
-.offline {background:var(--red)}
-.muted {color:var(--muted)}
-.big-status {
-  color:var(--green);
-  font-size:23px;
-  font-weight:bold;
-}
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.metric {
-  background:var(--panel2);
-  padding:14px;
-  border-radius:11px;
-}
-.metric-label {
-  color:var(--muted);
-  font-size:12px;
-}
-.metric-value {
-  font-size:17px;
-  margin-top:8px;
-  font-weight:bold;
-}
-button {
-  background:var(--green);
-  color:#03140d;
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  font-weight:bold;
-  width:100%;
-  margin-top:12px;
-}
-button:disabled {
-  opacity:.5;
-}
-.account-empty {
-  text-align:center;
-  color:var(--muted);
-  padding:20px 5px;
-  font-size:13px;
-}
-.notice {
-  background:#172b20;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:12px;
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  padding:20px;
-}
-@media(max-width:420px) {
-  main {padding:12px}
-  .grid {gap:8px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06130f">
+  <title>NATHAN BI-DIRECTIONAL AI</title>
+  <style>
+    :root {
+      --bg:#06130f; --panel:#0d2119; --panel2:#10291f;
+      --green:#00d68f; --green2:#83f2c5; --text:#ecfff7;
+      --muted:#9bb9ac; --line:#1c4434; --red:#ff7777; --amber:#ffd27a;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--text); background:var(--bg);
+      font-family:Arial,Helvetica,sans-serif; min-height:100vh;
+    }
+    .wrap { width:min(100%,760px); margin:0 auto; padding:20px 15px 40px; }
+    header { padding:10px 2px 20px; }
+    .brand { color:var(--green); font-size:12px; letter-spacing:2px; font-weight:700; }
+    h1 { margin:9px 0 5px; font-size:25px; line-height:1.2; }
+    .sub { color:var(--muted); font-size:13px; line-height:1.5; }
+    .status-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .card {
+      background:var(--panel); border:1px solid var(--line);
+      border-radius:15px; padding:15px; margin:10px 0;
+    }
+    .status-card { min-height:94px; }
+    .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+    .value { font-size:17px; font-weight:700; margin-top:9px; }
+    .small { color:var(--muted); font-size:12px; margin-top:6px; line-height:1.45; }
+    .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; background:var(--amber); }
+    .dot.good { background:var(--green); }
+    .dot.bad { background:var(--red); }
+    h2 { font-size:16px; margin:0 0 13px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { background:var(--panel2); border:1px solid var(--line); padding:8px 11px; border-radius:30px; font-size:12px; }
+    .buy { color:var(--green2); } .sell { color:#ffaaaa; }
+    .rows { display:grid; grid-template-columns:1fr auto; gap:12px; font-size:13px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .rows:last-child { border-bottom:0; }
+    .rows span:first-child { color:var(--muted); }
+    button {
+      background:var(--green); color:#042016; border:0; border-radius:10px;
+      padding:11px 15px; font-weight:700; font-size:13px; cursor:pointer;
+    }
+    .notice {
+      border:1px solid #6b5428; background:#2a2111; color:#ffe4ae;
+      padding:12px; border-radius:12px; font-size:12px; line-height:1.5;
+    }
+    footer { color:var(--muted); font-size:11px; text-align:center; padding:20px 5px; }
+    @media (max-width:420px) {
+      h1 { font-size:22px; }
+      .value { font-size:15px; }
+      .card { padding:13px; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="wrap">
+    <header>
+      <div class="brand">NATHAN TRADING TECHNOLOGY</div>
+      <h1>NATHAN BI-DIRECTIONAL AI</h1>
+      <div class="sub">Multi-account trading dashboard · Forex and metals · MT5</div>
+    </header>
 
-<header>
-  <div class="brand">NATHAN BI-DIRECTIONAL AI</div>
-  <div class="subtitle">MULTI-ACCOUNT TRADING MANAGEMENT</div>
-</header>
-
-<main>
-
-  <section class="card">
-    <div class="section-title">SYSTEM OVERVIEW</div>
-
-    <div class="status-row">
-      <span class="muted">Backend status</span>
-      <span class="status" id="backendStatus">
-        <span class="dot"></span>Checking...
-      </span>
-    </div>
-
-    <div class="status-row">
-      <span class="muted">MT5 connection</span>
-      <span class="status" id="mt5Status">
-        <span class="dot"></span>Checking...
-      </span>
-    </div>
-
-    <div class="status-row">
-      <span class="muted">Trading permission</span>
-      <span class="status" id="tradingStatus">Disabled</span>
-    </div>
-
-    <div class="big-status" id="systemStatus">
-      CONNECTING
-    </div>
-
-    <div class="subtitle" id="lastChecked">
-      Waiting for backend response...
-    </div>
-
-    <button onclick="refreshData()">REFRESH CONNECTION</button>
-  </section>
-
-  <section class="card">
-    <div class="section-title">TRADING ENGINE</div>
-
-    <div class="grid">
-      <div class="metric">
-        <div class="metric-label">ENGINE</div>
-        <div class="metric-value">TRIAD 1</div>
+    <section class="status-grid">
+      <div class="card status-card">
+        <div class="label">Backend status</div>
+        <div class="value" id="backend"><span class="dot"></span>Checking…</div>
+        <div class="small" id="backendDetail">Checking server health</div>
       </div>
-
-      <div class="metric">
-        <div class="metric-label">MODE</div>
-        <div class="metric-value">MONITORING</div>
+      <div class="card status-card">
+        <div class="label">MT5 connection</div>
+        <div class="value" id="mt5"><span class="dot"></span>Not connected</div>
+        <div class="small">EA bridge integration pending</div>
       </div>
+    </section>
 
-      <div class="metric">
-        <div class="metric-label">ACCOUNT TYPE</div>
-        <div class="metric-value">MULTI-ACCOUNT</div>
+    <section class="card">
+      <h2>Active strategy</h2>
+      <div class="value">BI-DIRECTIONAL HEDGING SCALPER</div>
+      <div class="small">Strategy profile for the planned NATHAN EA. These are configured targets, not proof of live EA activity.</div>
+      <div class="chips" style="margin-top:13px">
+        <span class="chip buy">BUY enabled</span>
+        <span class="chip sell">SELL enabled</span>
+        <span class="chip">Same-symbol hedging planned</span>
+        <span class="chip">Forex + metals</span>
       </div>
+    </section>
 
-      <div class="metric">
-        <div class="metric-label">CONNECTION</div>
-        <div class="metric-value" id="engineConnection">WAITING</div>
-      </div>
+    <section class="card">
+      <h2>Strategy settings</h2>
+      <div class="rows"><span>Maximum BUY positions / symbol</span><strong>2</strong></div>
+      <div class="rows"><span>Maximum SELL positions / symbol</span><strong>2</strong></div>
+      <div class="rows"><span>Maximum combined / symbol</span><strong>4</strong></div>
+      <div class="rows"><span>Stop loss target</span><strong>100 pips</strong></div>
+      <div class="rows"><span>Profit exit</span><strong>Automatic scalping exit</strong></div>
+      <div class="rows"><span>Martingale / grid</span><strong>Disabled</strong></div>
+      <div class="rows"><span>Daily loss limit</span><strong>2% (planned)</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Accounts</h2>
+      <div id="accounts" class="small">No MT5 accounts are reporting to the backend yet.</div>
+      <div class="small" style="margin-top:10px">Account linking and live MT5 data are not implemented yet.</div>
+    </section>
+
+    <section class="card">
+      <h2>Connection check</h2>
+      <p class="small">Refresh the status from the NATHAN backend.</p>
+      <button type="button" id="refresh">Refresh status</button>
+      <div class="small" id="updated" aria-live="polite">Not checked yet</div>
+    </section>
+
+    <div class="notice">
+      <strong>Safety:</strong> The dashboard does not place trades. MT5-to-server integration is still pending.
+      Test the EA on a demo hedging account first. A 100-pip stop loss does not guarantee a fixed cash loss,
+      and the strategy has not been proven profitable.
     </div>
-  </section>
+    <footer>NATHAN BI-DIRECTIONAL AI · Dashboard preview</footer>
+  </main>
 
-  <section class="card">
-    <div class="section-title">CONNECTED ACCOUNTS</div>
-    <div id="accounts" class="account-empty">
-      No trading accounts connected yet.
-    </div>
-  </section>
+  <script>
+    const API = "https://nathan-bi-directional-ai-1.onrender.com";
+    const backendEl = document.getElementById("backend");
+    const backendDetail = document.getElementById("backendDetail");
+    const mt5El = document.getElementById("mt5");
+    const accountsEl = document.getElementById("accounts");
+    const updatedEl = document.getElementById("updated");
 
-  <section class="card">
-    <div class="section-title">SYSTEM INFORMATION</div>
-
-    <div class="status-row">
-      <span class="muted">Backend address</span>
-      <span style="font-size:11px">Render</span>
-    </div>
-
-    <div class="status-row">
-      <span class="muted">Health monitoring</span>
-      <span style="color:var(--green)">ACTIVE</span>
-    </div>
-
-    <div class="status-row">
-      <span class="muted">Automatic refresh</span>
-      <span>30 seconds</span>
-    </div>
-  </section>
-
-  <div class="notice">
-    SECURITY NOTICE: This dashboard currently monitors the backend only.
-    MT5 account connection, automated trading, and account-management
-    commands are not yet implemented. No live trades are being placed.
-  </div>
-
-</main>
-
-<footer>
-  NATHAN BI-DIRECTIONAL AI<br>
-  Backend monitoring interface
-</footer>
-
-<script>
-const API = "https://nathan-bi-directional-ai-1.onrender.com";
-
-function setStatus(elementId, label, isOnline) {
-  const element = document.getElementById(elementId);
-  element.innerHTML =
-    '<span class="dot ' + (isOnline ? 'online' : 'offline') +
-    '"></span>' + label;
-}
-
-async function refreshData() {
-  const system = document.getElementById("systemStatus");
-  const engine = document.getElementById("engineConnection");
-  const accounts = document.getElementById("accounts");
-
-  system.textContent = "CONNECTING";
-
-  try {
-    const healthResponse = await fetch(API + "/health");
-
-    if (!healthResponse.ok) {
-      throw new Error("Health check failed");
+    function setStatus(el, text, kind) {
+      const dotClass = kind === "good" ? "good" : kind === "bad" ? "bad" : "";
+      el.innerHTML = '<span class="dot ' + dotClass + '"></span>' + text;
     }
 
-    const health = await healthResponse.json();
+    async function refreshStatus() {
+      setStatus(backendEl, "Checking…", "");
+      try {
+        const healthResponse = await fetch(API + "/health", { cache: "no-store" });
+        if (!healthResponse.ok) throw new Error("Health check HTTP " + healthResponse.status);
+        const health = await healthResponse.json();
+        setStatus(backendEl, "Online", "good");
+        backendDetail.textContent = health.project || "Server responding";
 
-    setStatus("backendStatus", "ONLINE", health.backend === "online");
+        const statusResponse = await fetch(API + "/api/status", { cache: "no-store" });
+        if (!statusResponse.ok) throw new Error("Status HTTP " + statusResponse.status);
+        const status = await statusResponse.json();
 
-    setStatus(
-      "mt5Status",
-      health.mt5_connected ? "CONNECTED" : "NOT CONNECTED",
-      health.mt5_connected === true
-    );
-
-    system.textContent = "BACKEND ONLINE";
-    engine.textContent = "ONLINE";
-
-    try {
-      const statusResponse = await fetch(API + "/api/status");
-
-      if (statusResponse.ok) {
-        const data = await statusResponse.json();
-
-        document.getElementById("tradingStatus").textContent =
-          data.trading_enabled ? "ENABLED" : "DISABLED";
-
-        if (Array.isArray(data.accounts) && data.accounts.length > 0) {
-          accounts.textContent = JSON.stringify(data.accounts);
+        if (status.connected === true || health.mt5_connected === true) {
+          setStatus(mt5El, "Connected", "good");
         } else {
-          accounts.textContent = "No trading accounts connected yet.";
+          setStatus(mt5El, "Not connected", "bad");
         }
+
+        const accounts = Array.isArray(status.accounts) ? status.accounts : [];
+        if (accounts.length) {
+          accountsEl.textContent = accounts.length + " account(s) reported by backend.";
+        } else {
+          accountsEl.textContent = "No MT5 accounts are reporting to the backend yet.";
+        }
+        updatedEl.textContent = "Last checked: " + new Date().toLocaleString();
+      } catch (error) {
+        setStatus(backendEl, "Unavailable", "bad");
+        backendDetail.textContent = error.message;
+        setStatus(mt5El, "Not connected", "bad");
+        updatedEl.textContent = "Could not refresh. Check your internet connection and backend.";
       }
-    } catch (error) {
-      accounts.textContent = "Account information unavailable.";
     }
 
-    document.getElementById("lastChecked").textContent =
-      "Last checked: " + new Date().toLocaleTimeString();
-
-  } catch (error) {
-    setStatus("backendStatus", "OFFLINE", false);
-    setStatus("mt5Status", "UNKNOWN", false);
-
-    system.textContent = "CONNECTION FAILED";
-    engine.textContent = "OFFLINE";
-
-    document.getElementById("tradingStatus").textContent = "DISABLED";
-    accounts.textContent = "Unable to retrieve account information.";
-
-    document.getElementById("lastChecked").textContent =
-      "Unable to contact backend. Retrying automatically.";
-  }
-}
-
-refreshData();
-setInterval(refreshData, 30000);
-</script>
-
+    document.getElementById("refresh").addEventListener("click", refreshStatus);
+    refreshStatus();
+  </script>
 </body>
 </html>
